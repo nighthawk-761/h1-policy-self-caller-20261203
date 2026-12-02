@@ -1,0 +1,29 @@
+name: H1 policy-protected reusable
+on:
+  push:
+  workflow_call:
+permissions:
+  contents: read
+jobs:
+  marker:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Harmless marker
+        run: 'echo "H1_PROTECTED_EXECUTED actor=${{ github.actor }} event=${{ github.event_name }} ref=${{ github.ref }}"'
+  oidc:
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - name: Print selected non-secret OIDC claims
+        run: |
+          python3 - <<'PY'
+          import base64, json, os, urllib.request
+          request = urllib.request.Request(os.environ['ACTIONS_ID_TOKEN_REQUEST_URL'] + '&audience=h1-self-caller-policy-poc-20261203', headers={'Authorization': 'Bearer ' + os.environ['ACTIONS_ID_TOKEN_REQUEST_TOKEN']})
+          with urllib.request.urlopen(request) as response:
+              token = json.load(response)['value']
+          payload = token.split('.')[1]
+          claims = json.loads(base64.urlsafe_b64decode(payload + '=' * (-len(payload) % 4)))
+          print(json.dumps({key: claims.get(key) for key in ('actor', 'event_name', 'repository', 'ref', 'job_workflow_ref', 'sub')}, sort_keys=True))
+          PY
