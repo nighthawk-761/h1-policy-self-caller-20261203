@@ -11,3 +11,5 @@ jobs:
     uses: nighthawk-761/h1-policy-self-caller-20261203/.github/workflows/protected.yml@main
     with:
       artifact_text: H1_MAIN_ONLY_TEST_20261203
+
+# Classic main branch protection active before this push.
