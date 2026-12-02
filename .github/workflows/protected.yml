@@ -47,3 +47,10 @@ jobs:
         uses: actions/attest@v4
         with:
           subject-path: h1-self-caller.txt
+  review_gate:
+    if: inputs.artifact_text == 'H1_REVIEW_GATE_TEST_20261203'
+    runs-on: ubuntu-24.04
+    environment: h1-review-gate
+    steps:
+      - name: Harmless protected marker
+        run: echo H1_REVIEW_GATED_JOB_EXECUTED
