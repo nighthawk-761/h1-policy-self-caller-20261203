@@ -5,6 +5,7 @@ on:
 permissions:
   contents: read
   id-token: write
+  attestations: write
 jobs:
   call_owner_protected:
     uses: nighthawk-761/h1-policy-self-caller-20261203/.github/workflows/protected.yml@main
