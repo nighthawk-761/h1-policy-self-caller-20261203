@@ -1,0 +1,10 @@
+name: H1 owner OIDC caller control
+on:
+  push:
+    branches: [h1-owner-oidc-control]
+permissions:
+  contents: read
+  id-token: write
+jobs:
+  call_owner_protected:
+    uses: nighthawk-761/h1-policy-self-caller-20261203/.github/workflows/protected.yml@main
