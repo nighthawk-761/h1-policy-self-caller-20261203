@@ -10,4 +10,4 @@ jobs:
   call_owner_protected:
     uses: nighthawk-761/h1-policy-self-caller-20261203/.github/workflows/protected.yml@main
     with:
-      artifact_text: H1_KODIAK_SYNTHETIC_PROVENANCE_20261203
+      artifact_text: H1_KODIAK_EXACT_CONTENT_20261203
